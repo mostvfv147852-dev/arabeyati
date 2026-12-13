@@ -1,0 +1,114 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="page">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="/">الرئيسية</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %>
+      <a href="/cars">العربيات</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %>
+      <span><%= car.brand %> <%= car.model %></span>
+    </nav>
+  </div>
+
+  <div class="container detail">
+    <div class="detail__main">
+      <div class="gallery">
+        <div class="gallery__main">
+          <img id="galleryMain" src="<%= car.images[0] %>" alt="<%= car.title %>">
+          <% if (car.sold) { %><span class="badge badge--sold badge--lg">اتباعت</span><% } %>
+        </div>
+        <div class="gallery__thumbs">
+          <% car.images.forEach(function (img, i) { %>
+            <button type="button" class="gallery__thumb <%= i === 0 ? 'is-active' : '' %>" data-src="<%= img %>">
+              <img src="<%= img %>" alt="<%= car.title %> - صورة <%= i + 1 %>" loading="lazy">
+            </button>
+          <% }); %>
+        </div>
+      </div>
+
+      <div class="detail__head">
+        <div>
+          <div class="detail__badges">
+            <span class="badge <%= car.condition === 'new' ? 'badge--new' : 'badge--used' %>"><%= helpers.conditionName(car.condition) %></span>
+            <% if (car.featured) { %><span class="badge badge--featured"><%- include('partials/icon', { name: 'star', size: 12 }) %> مميزة</span><% } %>
+            <span class="badge badge--ghost"><%= car.bodyType %></span>
+          </div>
+          <h1><%= car.title %></h1>
+          <p class="detail__meta">
+            <%- include('partials/icon', { name: 'pin', size: 15 }) %> <%= car.city %>
+            <span class="dot"></span>
+            <%- include('partials/icon', { name: 'eye', size: 15 }) %> <%= car.views %> مشاهدة
+            <span class="dot"></span>
+            <%- include('partials/icon', { name: 'calendar', size: 15 }) %> أضيفت <%= helpers.formatDate(car.createdAt) %>
+          </p>
+        </div>
+        <div class="detail__price">
+          <strong><%= helpers.money(car.price) %></strong>
+          <% if (car.oldPrice) { %><s><%= helpers.money(car.oldPrice) %></s><% } %>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec"><span>الموديل</span><strong><%= car.year %></strong></div>
+        <div class="spec"><span>الكيلومترات</span><strong><%= car.condition === 'new' ? 'زيرو' : Number(car.mileage).toLocaleString('en-US') + ' كم' %></strong></div>
+        <div class="spec"><span>ناقل الحركة</span><strong><%= helpers.transmissionName(car.transmission) %></strong></div>
+        <div class="spec"><span>الوقود</span><strong><%= helpers.fuelName(car.fuel) %></strong></div>
+        <div class="spec"><span>الموتور</span><strong><%= car.engine %></strong></div>
+        <div class="spec"><span>القوة</span><strong><%= car.power || '—' %></strong></div>
+        <div class="spec"><span>اللون</span><strong><%= car.color %></strong></div>
+        <div class="spec"><span>عدد المقاعد</span><strong><%= car.seats %></strong></div>
+      </div>
+
+      <section class="panel">
+        <h2>وصف العربية</h2>
+        <p class="panel__text"><%= car.description %></p>
+      </section>
+
+      <section class="panel">
+        <h2>التجهيزات</h2>
+        <ul class="feature-list">
+          <% car.features.forEach(function (f) { %>
+            <li><%- include('partials/icon', { name: 'check', size: 16 }) %> <%= f %></li>
+          <% }); %>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="detail__side">
+      <div class="contact-card">
+        <div class="contact-card__price">
+          <span>السعر</span>
+          <strong><%= helpers.money(car.price) %></strong>
+        </div>
+        <p class="contact-card__note">مهتم بالعربية؟ كلمنا وهنرد عليك بسرعة، وتقدر تحجز معاينة.</p>
+        <a class="btn btn--primary btn--block" href="<%= helpers.whatsappLink(site.whatsapp, waText) %>" target="_blank" rel="noopener">
+          <%- include('partials/icon', { name: 'whatsapp', size: 18 }) %> كلمنا واتساب
+        </a>
+        <a class="btn btn--ghost btn--block" href="tel:<%= site.phone %>">
+          <%- include('partials/icon', { name: 'phone', size: 18 }) %> اتصل بينا
+        </a>
+        <a class="btn btn--quiet btn--block" href="/contact?topic=car">ابعت رسالة</a>
+        <div class="contact-card__foot">
+          <div><span>المعرض</span><strong><%= site.address %></strong></div>
+          <div><span>المواعيد</span><strong><%= site.workingHours %></strong></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <% if (similar.length) { %>
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <div><span class="eyebrow">ممكن يعجبك</span><h2>عربيات مشابهة</h2></div>
+          <a class="link-more" href="/cars">كل العربيات <%- include('partials/icon', { name: 'arrow-left', size: 16 }) %></a>
+        </div>
+        <div class="grid grid--cars">
+          <% similar.forEach(function (c) { %><%- include('partials/car-card', { car: c }) %><% }); %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

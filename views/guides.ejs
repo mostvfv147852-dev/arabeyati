@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="page">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">الرئيسية</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %><span>نصائح</span></nav>
+      <h1>نصائح ومقالات</h1>
+      <p>حاجات بسيطة تفرق في عمر عربيتك وتوفر عليك مصاريف كبيرة.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid grid--articles grid--articles-lg">
+      <% articles.forEach(function (article, i) { %>
+        <article class="article-card <%= i === 0 ? 'article-card--lead' : '' %> reveal">
+          <a class="article-card__media" href="/guides/<%= article.slug %>">
+            <img src="<%= article.cover %>" alt="<%= article.title %>" loading="lazy">
+          </a>
+          <div class="article-card__body">
+            <span class="article-card__date"><%= helpers.formatDate(article.publishedAt) %> • <%= article.author %></span>
+            <h3><a href="/guides/<%= article.slug %>"><%= article.title %></a></h3>
+            <p><%= article.excerpt %></p>
+            <a class="link-more" href="/guides/<%= article.slug %>">اقرأ المقال <%- include('partials/icon', { name: 'arrow-left', size: 15 }) %></a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

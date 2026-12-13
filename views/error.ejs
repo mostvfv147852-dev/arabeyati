@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="page page--center">
+  <div class="container">
+    <div class="empty-state">
+      <span class="empty-state__code">!</span>
+      <h1>حصلت مشكلة</h1>
+      <p><%= message %></p>
+      <div class="empty-state__actions">
+        <a class="btn btn--primary" href="/">الرئيسية</a>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

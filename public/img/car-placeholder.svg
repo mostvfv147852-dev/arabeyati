@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141d28"/><stop offset="1" stop-color="#0a0f16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <g fill="none" stroke="#2b394a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(440 300) scale(13.3)">
+    <path d="M2 11.5 3.6 7A2 2 0 0 1 5.5 5.6h9a2 2 0 0 1 1.9 1.4L18 11.5v4a1 1 0 0 1-1 1h-1"/>
+    <path d="M2 11.5h16"/>
+    <circle cx="5.6" cy="15" r="1.5"/><circle cx="14.4" cy="15" r="1.5"/>
+  </g>
+  <text x="600" y="560" text-anchor="middle" fill="#3b4b5e" font-family="Tahoma, sans-serif" font-size="30">صورة العربية</text>
+</svg>

@@ -1,0 +1,198 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="hero">
+    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="<%= site.heroPoster %>">
+      <source src="<%= site.heroVideo %>" type="video/mp4">
+    </video>
+    <div class="hero__overlay"></div>
+    <button type="button" class="hero__sound" id="heroSound" aria-pressed="false" aria-label="تشغيل صوت الفيديو">
+      <span class="hero__sound-icon" aria-hidden="true">🔇</span>
+      <span class="hero__sound-text">شغّل الصوت</span>
+    </button>
+    <div class="container hero__content">
+      <span class="hero__eyebrow"><%- include('partials/icon', { name: 'sparkles', size: 16 }) %> أهلاً بيك في <strong class="hero__brand"><%= site.siteName %></strong></span>
+      <h1 class="hero__title"><%= site.heroTitle %></h1>
+      <p class="hero__sub"><%= site.heroSubtitle %></p>
+
+      <form class="hero-search" action="/cars" method="get" role="search">
+        <div class="hero-search__field hero-search__field--grow">
+          <label for="hs-q">بتدوّر على إيه؟</label>
+          <input type="search" id="hs-q" name="q" placeholder="كورولا، SUV، أوتوماتيك...">
+        </div>
+        <div class="hero-search__field">
+          <label for="hs-brand">الماركة</label>
+          <select id="hs-brand" name="brand">
+            <option value="">كل الماركات</option>
+            <% brands.forEach(function (b) { %><option value="<%= b %>"><%= b %></option><% }); %>
+          </select>
+        </div>
+        <div class="hero-search__field">
+          <label for="hs-price">أقصى سعر</label>
+          <select id="hs-price" name="maxPrice">
+            <option value="">بدون حد</option>
+            <option value="800000">800 ألف</option>
+            <option value="1200000">1.2 مليون</option>
+            <option value="1800000">1.8 مليون</option>
+            <option value="2500000">2.5 مليون</option>
+            <option value="4000000">4 مليون</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary hero-search__btn">
+          <%- include('partials/icon', { name: 'search', size: 18 }) %> دوّر
+        </button>
+      </form>
+
+      <div class="hero__stats">
+        <div class="hero__stat"><strong data-count="<%= stats.cars %>"><%= stats.cars %></strong><span>عربية متاحة</span></div>
+        <div class="hero__stat"><strong data-count="<%= stats.parts %>"><%= stats.parts %></strong><span>قطعة غيار</span></div>
+        <div class="hero__stat"><strong data-count="<%= stats.brands %>"><%= stats.brands %></strong><span>ماركة</span></div>
+        <div class="hero__stat"><strong data-count="100">100</strong><span>% فحص قبل البيع</span></div>
+      </div>
+    </div>
+    <div class="hero__scroll"><span></span></div>
+  </section>
+
+  <section class="trustbar">
+    <div class="container trustbar__inner">
+      <div class="trustbar__item"><%- include('partials/icon', { name: 'shield', size: 22 }) %><div><strong>فحص كامل</strong><span>كل عربية بتتفحص قبل العرض</span></div></div>
+      <div class="trustbar__item"><%- include('partials/icon', { name: 'truck', size: 22 }) %><div><strong>توصيل للقطع</strong><span>القاهرة والجيزة في 48 ساعة</span></div></div>
+      <div class="trustbar__item"><%- include('partials/icon', { name: 'wrench', size: 22 }) %><div><strong>تركيب وضمان</strong><span>ضمان على كل قطعة أصلية</span></div></div>
+      <div class="trustbar__item"><%- include('partials/icon', { name: 'whatsapp', size: 22 }) %><div><strong>دعم على واتساب</strong><span>رد سريع على استفساراتك</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">العربيات</span>
+          <h2>أحدث العربيات المعروضة</h2>
+        </div>
+        <a class="link-more" href="/cars">كل العربيات <%- include('partials/icon', { name: 'arrow-left', size: 16 }) %></a>
+      </div>
+      <div class="grid grid--cars">
+        <% featuredCars.forEach(function (car) { %>
+          <%- include('partials/car-card', { car: car }) %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">قطع الغيار</span>
+          <h2>اختار القسم اللي محتاجه</h2>
+        </div>
+        <a class="link-more" href="/parts">كل الأقسام <%- include('partials/icon', { name: 'arrow-left', size: 16 }) %></a>
+      </div>
+      <div class="grid grid--cats">
+        <% categories.forEach(function (cat) { %>
+          <a class="cat-card" href="/parts?category=<%= cat.slug %>">
+            <img src="<%= cat.image %>" alt="<%= cat.name %>" loading="lazy">
+            <span class="cat-card__icon"><%- include('partials/icon', { name: cat.icon, size: 22 }) %></span>
+            <span class="cat-card__text"><strong><%= cat.name %></strong><small><%= cat.blurb %></small></span>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">الأكثر طلباً</span>
+          <h2>قطع غيار مختارة</h2>
+        </div>
+        <a class="link-more" href="/parts">كل القطع <%- include('partials/icon', { name: 'arrow-left', size: 16 }) %></a>
+      </div>
+      <div class="grid grid--parts">
+        <% featuredParts.forEach(function (part) { %>
+          <%- include('partials/part-card', { part: part }) %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div>
+          <span class="eyebrow">ليه Car Agency</span>
+          <h2>بنوفر عليك وقت ومجهود وفلوس</h2>
+          <p class="section__sub">مش بس بنبيع، إحنا بنتابع معاك بعد البيع.</p>
+        </div>
+      </div>
+      <div class="grid grid--features">
+        <div class="feature reveal">
+          <span class="feature__icon"><%- include('partials/icon', { name: 'shield', size: 24 }) %></span>
+          <h3>فحص قبل العرض</h3>
+          <p>كل عربية بتتفحص ميكانيكياً وشاسيه قبل ما تنزل على الموقع، وبنقولك كل حاجة بصراحة.</p>
+        </div>
+        <div class="feature reveal">
+          <span class="feature__icon"><%- include('partials/icon', { name: 'box', size: 24 }) %></span>
+          <h3>قطع أصلية بضمان</h3>
+          <p>قطع غيار أصلية من ماركات معروفة، ومعاها ضمان استبدال لو فيها أي مشكلة.</p>
+        </div>
+        <div class="feature reveal">
+          <span class="feature__icon"><%- include('partials/icon', { name: 'wrench', size: 24 }) %></span>
+          <h3>تركيب عندنا</h3>
+          <p>لو محتاج تركيب، ورشة شريكة بتشتغل معانا بأسعار ثابتة وجودة مضمونة.</p>
+        </div>
+        <div class="feature reveal">
+          <span class="feature__icon"><%- include('partials/icon', { name: 'whatsapp', size: 24 }) %></span>
+          <h3>متابعة على واتساب</h3>
+          <p>أي استفسار أو مشكلة بعد الشراء، كلمنا على واتساب وهنرد عليك في نفس اليوم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">نصائح</span>
+          <h2>اعرف أكتر عن عربيتك</h2>
+        </div>
+        <a class="link-more" href="/guides">كل المقالات <%- include('partials/icon', { name: 'arrow-left', size: 16 }) %></a>
+      </div>
+      <div class="grid grid--articles">
+        <% articles.forEach(function (article) { %>
+          <article class="article-card reveal">
+            <a class="article-card__media" href="/guides/<%= article.slug %>">
+              <img src="<%= article.cover %>" alt="<%= article.title %>" loading="lazy">
+            </a>
+            <div class="article-card__body">
+              <span class="article-card__date"><%= helpers.formatDate(article.publishedAt) %></span>
+              <h3><a href="/guides/<%= article.slug %>"><%= article.title %></a></h3>
+              <p><%= article.excerpt %></p>
+              <a class="link-more" href="/guides/<%= article.slug %>">اقرأ المقال <%- include('partials/icon', { name: 'arrow-left', size: 15 }) %></a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta__inner">
+      <div>
+        <h2>عندك عربية عايز تبيعها؟</h2>
+        <p>ابعتلنا تفاصيلها وهنقيّمها ونساعدك تبيعها بأفضل سعر.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="/contact?topic=sell">ابدأ بيع عربيتك</a>
+        <a class="btn btn--ghost" href="<%= helpers.whatsappLink(site.whatsapp, 'السلام عليكم، عندي عربية عايز أبيعها') %>" target="_blank" rel="noopener">
+          <%- include('partials/icon', { name: 'whatsapp', size: 18 }) %> كلمنا واتساب
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

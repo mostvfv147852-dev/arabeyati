@@ -1,0 +1,47 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar') %>
+  <main class="admin-main">
+    <header class="admin-top">
+      <div><h1>الرسائل</h1><p><%= messages.length %> رسالة من نموذج التواصل.</p></div>
+    </header>
+
+    <% if (!messages.length) { %>
+      <section class="panel-card"><p class="muted">مفيش رسائل لحد دلوقتي.</p></section>
+    <% } else { %>
+      <div class="msg-grid">
+        <% messages.forEach(function (m) { %>
+          <article class="msg-card <%= m.read ? '' : 'msg-card--unread' %>">
+            <header>
+              <div>
+                <strong><%= m.name %></strong>
+                <span class="tag <%= m.read ? '' : 'tag--new' %>"><%= m.read ? 'مقروءة' : 'جديدة' %></span>
+              </div>
+              <small><%= helpers.formatDateTime(m.createdAt) %></small>
+            </header>
+            <p class="msg-card__meta">
+              <span><%- include('../partials/icon', { name: 'phone', size: 14 }) %> <a href="tel:<%= m.phone %>" dir="ltr"><%= m.phone %></a></span>
+              <% if (m.email) { %><span><%- include('../partials/icon', { name: 'mail', size: 14 }) %> <a href="mailto:<%= m.email %>"><%= m.email %></a></span><% } %>
+              <span class="tag"><%= m.topic %></span>
+            </p>
+            <p class="msg-card__body"><%= m.body %></p>
+            <footer>
+              <a class="btn btn--primary btn--sm" href="https://wa.me/<%= String(m.phone).replace(/\D/g, '') %>" target="_blank" rel="noopener"><%- include('../partials/icon', { name: 'whatsapp', size: 15 }) %> رد واتساب</a>
+              <form action="/admin/messages/<%= m.id %>/read" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="btn btn--ghost btn--sm" type="submit"><%= m.read ? 'علّم كغير مقروءة' : 'علّم كمقروءة' %></button>
+              </form>
+              <form action="/admin/messages/<%= m.id %>/delete" method="post" data-confirm="تحذف الرسالة دي؟">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="btn btn--quiet btn--sm" type="submit">حذف</button>
+              </form>
+            </footer>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </main>
+</div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

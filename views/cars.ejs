@@ -1,0 +1,140 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<%
+function pageUrl(p) {
+  const params = new URLSearchParams();
+  Object.keys(filters).forEach(function (k) { if (filters[k]) params.set(k, filters[k]); });
+  if (p > 1) params.set('page', p);
+  const qs = params.toString();
+  return '/cars' + (qs ? '?' + qs : '');
+}
+%>
+
+<main class="page">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">الرئيسية</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %><span>العربيات</span></nav>
+      <h1>العربيات المتاحة</h1>
+      <p>عربيات زيرو ومستعملة مفحوصة بالكامل، بأسعار واضحة ومفيش مفاجآت.</p>
+    </div>
+  </div>
+
+  <div class="container layout">
+    <aside class="filters">
+      <form action="/cars" method="get" class="filters__form">
+        <div class="filters__head">
+          <h2><%- include('partials/icon', { name: 'filter', size: 18 }) %> فلترة</h2>
+          <a href="/cars" class="filters__reset">مسح</a>
+        </div>
+
+        <div class="field">
+          <label for="f-q">بحث</label>
+          <input type="search" id="f-q" name="q" value="<%= filters.q %>" placeholder="اسم العربية أو المدينة">
+        </div>
+
+        <div class="field">
+          <label for="f-brand">الماركة</label>
+          <select id="f-brand" name="brand">
+            <option value="">كل الماركات</option>
+            <% brands.forEach(function (b) { %><option value="<%= b %>" <%= filters.brand === b ? 'selected' : '' %>><%= b %></option><% }); %>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>الحالة</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="condition" value="" <%= !filters.condition ? 'checked' : '' %>><span>الكل</span></label>
+            <label class="chip"><input type="radio" name="condition" value="new" <%= filters.condition === 'new' ? 'checked' : '' %>><span>زيرو</span></label>
+            <label class="chip"><input type="radio" name="condition" value="used" <%= filters.condition === 'used' ? 'checked' : '' %>><span>مستعمل</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-fuel">الوقود</label>
+          <select id="f-fuel" name="fuel">
+            <option value="">الكل</option>
+            <option value="petrol" <%= filters.fuel === 'petrol' ? 'selected' : '' %>>بنزين</option>
+            <option value="diesel" <%= filters.fuel === 'diesel' ? 'selected' : '' %>>ديزل</option>
+            <option value="hybrid" <%= filters.fuel === 'hybrid' ? 'selected' : '' %>>هايبرد</option>
+            <option value="electric" <%= filters.fuel === 'electric' ? 'selected' : '' %>>كهرباء</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-trans">ناقل الحركة</label>
+          <select id="f-trans" name="transmission">
+            <option value="">الكل</option>
+            <option value="automatic" <%= filters.transmission === 'automatic' ? 'selected' : '' %>>أوتوماتيك</option>
+            <option value="manual" <%= filters.transmission === 'manual' ? 'selected' : '' %>>مانيوال</option>
+          </select>
+        </div>
+
+        <div class="field field--row">
+          <div>
+            <label for="f-min">من سعر</label>
+            <input type="number" id="f-min" name="minPrice" value="<%= filters.minPrice || '' %>" min="0" step="50000" placeholder="0">
+          </div>
+          <div>
+            <label for="f-max">لـ سعر</label>
+            <input type="number" id="f-max" name="maxPrice" value="<%= filters.maxPrice || '' %>" min="0" step="50000" placeholder="بدون حد">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-sort">الترتيب</label>
+          <select id="f-sort" name="sort">
+            <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>الأحدث</option>
+            <option value="price-asc" <%= filters.sort === 'price-asc' ? 'selected' : '' %>>الأرخص الأول</option>
+            <option value="price-desc" <%= filters.sort === 'price-desc' ? 'selected' : '' %>>الأغلى الأول</option>
+            <option value="year-desc" <%= filters.sort === 'year-desc' ? 'selected' : '' %>>الأحدث موديلاً</option>
+            <option value="km-asc" <%= filters.sort === 'km-asc' ? 'selected' : '' %>>أقل كيلومترات</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">تطبيق الفلتر</button>
+      </form>
+    </aside>
+
+    <div class="results">
+      <div class="results__bar">
+        <span>لقينا <strong><%= result.total %></strong> عربية</span>
+        <span class="results__range"><%= result.total ? 'بتعرض ' + result.from + '-' + result.to : '' %></span>
+      </div>
+
+      <% if (!result.items.length) { %>
+        <div class="empty-state empty-state--sm">
+          <h3>مفيش نتائج مطابقة</h3>
+          <p>جرّب تشيل بعض الفلاتر أو تدور بكلمة تانية.</p>
+          <a class="btn btn--ghost btn--sm" href="/cars">مسح الفلاتر</a>
+        </div>
+      <% } else { %>
+        <div class="grid grid--cars">
+          <% result.items.forEach(function (car) { %>
+            <%- include('partials/car-card', { car: car }) %>
+          <% }); %>
+        </div>
+
+        <% if (result.pages > 1) { %>
+          <nav class="pagination">
+            <% if (result.page > 1) { %>
+              <a class="pagination__btn" href="<%= pageUrl(result.page - 1) %>"><%- include('partials/icon', { name: 'chevron-right', size: 16 }) %> السابق</a>
+            <% } else { %><span class="pagination__btn is-disabled"><%- include('partials/icon', { name: 'chevron-right', size: 16 }) %> السابق</span><% } %>
+
+            <div class="pagination__pages">
+              <% for (let p = 1; p <= result.pages; p++) { %>
+                <a class="pagination__page <%= p === result.page ? 'is-active' : '' %>" href="<%= pageUrl(p) %>"><%= p %></a>
+              <% } %>
+            </div>
+
+            <% if (result.page < result.pages) { %>
+              <a class="pagination__btn" href="<%= pageUrl(result.page + 1) %>">التالي <%- include('partials/icon', { name: 'chevron-left', size: 16 }) %></a>
+            <% } else { %><span class="pagination__btn is-disabled">التالي <%- include('partials/icon', { name: 'chevron-left', size: 16 }) %></span><% } %>
+          </nav>
+        <% } %>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

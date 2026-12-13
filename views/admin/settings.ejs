@@ -1,0 +1,78 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar') %>
+  <main class="admin-main">
+    <header class="admin-top">
+      <div><h1>إعدادات الموقع</h1><p>كل النصوص وبيانات التواصل بتتغير من هنا.</p></div>
+    </header>
+
+    <% if (flash) { %><div class="alert alert--<%= flash.type %>"><%- include('../partials/icon', { name: 'check', size: 18 }) %><div><span><%= flash.text %></span></div></div><% } %>
+    <% if (error) { %><div class="alert alert--error"><%- include('../partials/icon', { name: 'alert', size: 18 }) %><div><span><%= error %></span></div></div><% } %>
+
+    <form class="form form--panel" action="/admin/settings" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+      <fieldset>
+        <legend>هوية الموقع</legend>
+        <div class="field field--row">
+          <div><label for="s-name">اسم الموقع</label><input type="text" id="s-name" name="siteName" value="<%= settings.siteName %>"></div>
+          <div><label for="s-tag">الوصف المختصر</label><input type="text" id="s-tag" name="tagline" value="<%= settings.tagline %>"></div>
+        </div>
+        <div class="field"><label for="s-about">نبذة عن الموقع (تظهر في الفوتر وصفحة عننا)</label><textarea id="s-about" name="aboutText" rows="4"><%= settings.aboutText %></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>القسم الرئيسي (الهيرو)</legend>
+        <div class="field"><label for="s-ht">العنوان الرئيسي</label><input type="text" id="s-ht" name="heroTitle" value="<%= settings.heroTitle %>"></div>
+        <div class="field"><label for="s-hs">النص تحت العنوان</label><textarea id="s-hs" name="heroSubtitle" rows="2"><%= settings.heroSubtitle %></textarea></div>
+        <div class="field field--row">
+          <div><label for="s-hv">فيديو الخلفية (رابط أو مسار)</label><input type="text" id="s-hv" name="heroVideo" value="<%= settings.heroVideo %>" dir="ltr"></div>
+          <div><label for="s-hp">صورة الغلاف (Poster)</label><input type="text" id="s-hp" name="heroPoster" value="<%= settings.heroPoster %>" dir="ltr"></div>
+        </div>
+        <p class="hint">الفيديو الافتراضي موجود في <code>public/video/hero.mp4</code>. لو حبيت تحط فيديو بتاعك، حطه في نفس الفولدر واكتب اسمه هنا.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>بيانات التواصل</legend>
+        <div class="field field--row">
+          <div><label for="s-phone">رقم التليفون</label><input type="text" id="s-phone" name="phone" value="<%= settings.phone %>" dir="ltr"></div>
+          <div><label for="s-wa">رقم الواتساب (بصيغة دولية)</label><input type="text" id="s-wa" name="whatsapp" value="<%= settings.whatsapp %>" dir="ltr"></div>
+          <div><label for="s-email">الإيميل</label><input type="email" id="s-email" name="email" value="<%= settings.email %>" dir="ltr"></div>
+        </div>
+        <div class="field field--row">
+          <div><label for="s-address">العنوان</label><input type="text" id="s-address" name="address" value="<%= settings.address %>"></div>
+          <div><label for="s-hours">المواعيد</label><input type="text" id="s-hours" name="workingHours" value="<%= settings.workingHours %>"></div>
+        </div>
+        <div class="field field--row">
+          <div><label for="s-ig">إنستجرام (اختياري)</label><input type="url" id="s-ig" name="instagram" value="<%= settings.instagram %>" dir="ltr" placeholder="https://instagram.com/..."></div>
+          <div><label for="s-fb">فيسبوك (اختياري)</label><input type="url" id="s-fb" name="facebook" value="<%= settings.facebook %>" dir="ltr" placeholder="https://facebook.com/..."></div>
+        </div>
+        <div class="field"><label for="s-delivery">ملاحظة التوصيل</label><input type="text" id="s-delivery" name="deliveryNote" value="<%= settings.deliveryNote %>"></div>
+      </fieldset>
+
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary btn--lg">حفظ الإعدادات</button>
+      </div>
+    </form>
+
+    <form class="form form--panel" action="/admin/settings/password" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <fieldset>
+        <legend>تغيير كلمة السر</legend>
+        <% if (pwError) { %><div class="alert alert--error"><%- include('../partials/icon', { name: 'alert', size: 18 }) %><div><span><%= pwError %></span></div></div><% } %>
+        <p class="hint">الحساب الحالي: <strong dir="ltr"><%= admin.email %></strong></p>
+        <div class="field field--row">
+          <div><label for="pw-current">كلمة السر الحالية</label><input type="password" id="pw-current" name="current" required dir="ltr"></div>
+          <div><label for="pw-next">كلمة السر الجديدة</label><input type="password" id="pw-next" name="next" required minlength="8" dir="ltr"></div>
+          <div><label for="pw-confirm">تأكيد كلمة السر</label><input type="password" id="pw-confirm" name="confirm" required minlength="8" dir="ltr"></div>
+        </div>
+      </fieldset>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--ghost btn--lg">تغيير كلمة السر</button>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

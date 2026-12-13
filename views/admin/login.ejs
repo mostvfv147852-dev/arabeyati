@@ -1,0 +1,33 @@
+<%- include('../partials/admin-head') %>
+<main class="login">
+  <div class="login__card">
+    <a class="login__brand" href="/">
+      <span class="brand__mark"><%- include('../partials/icon', { name: 'car', size: 22 }) %></span>
+      <span class="brand__text"><strong><%= site.siteName %></strong><small><%= site.tagline %></small></span>
+    </a>
+    <h1>دخول لوحة التحكم</h1>
+    <p class="login__sub">ادخل بياناتك عشان تدير العربيات والقطع والطلبات.</p>
+
+    <% if (error) { %>
+      <div class="alert alert--error"><%- include('../partials/icon', { name: 'alert', size: 18 }) %><div><span><%= error %></span></div></div>
+    <% } %>
+
+    <form class="form" action="/admin/login" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field">
+        <label for="l-email">الإيميل</label>
+        <input type="email" id="l-email" name="email" value="<%= email %>" required autocomplete="username" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="l-pass">كلمة السر</label>
+        <input type="password" id="l-pass" name="password" required autocomplete="current-password" dir="ltr">
+      </div>
+      <button type="submit" class="btn btn--primary btn--block btn--lg">دخول</button>
+    </form>
+
+    <p class="login__hint">بيانات الدخول الافتراضية موجودة في ملف README، وبتتغير من صفحة الإعدادات.</p>
+    <a class="login__back" href="/">الرجوع للموقع</a>
+  </div>
+</main>
+</body>
+</html>

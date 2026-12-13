@@ -1,0 +1,63 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="page">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">الرئيسية</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %><span>سلة الطلب</span></nav>
+      <h1>سلة الطلب</h1>
+      <p>راجع القطع اللي اخترتها وابعت الطلب، وهنكلمك لتأكيد التفاصيل والدفع.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="cartEmpty" class="empty-state" hidden>
+      <span class="empty-state__icon"><%- include('partials/icon', { name: 'cart', size: 32 }) %></span>
+      <h3>السلة فاضية</h3>
+      <p>اختار القطع اللي محتاجها من صفحة قطع الغيار وارجع هنا.</p>
+      <a class="btn btn--primary" href="/parts">تصفح قطع الغيار</a>
+    </div>
+
+    <div id="cartWrap" class="cart" hidden>
+      <div class="cart__list" id="cartItems"></div>
+
+      <aside class="cart__summary">
+        <h2>ملخص الطلب</h2>
+        <div class="cart__row"><span>عدد القطع</span><strong id="cartCountLabel">0</strong></div>
+        <div class="cart__row"><span>الشحن</span><strong>يتحدد عند التأكيد</strong></div>
+        <div class="cart__row cart__row--total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+
+        <form class="form form--compact" id="orderForm">
+          <div class="field">
+            <label for="o-name">الاسم</label>
+            <input type="text" id="o-name" name="name" required placeholder="اسمك">
+          </div>
+          <div class="field">
+            <label for="o-phone">رقم التليفون</label>
+            <input type="tel" id="o-phone" name="phone" required placeholder="01xxxxxxxxx" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="o-note">ملاحظات (اختياري)</label>
+            <textarea id="o-note" name="note" rows="3" placeholder="نوع العربية، موديلها، أو أي تفاصيل"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block btn--lg" id="orderBtn">ابعت الطلب</button>
+          <p class="form__hint">الدفع عند الاستلام أو تحويل بنكي بعد التأكيد.</p>
+        </form>
+
+        <a class="btn btn--ghost btn--block" id="waOrder" href="#" target="_blank" rel="noopener">
+          <%- include('partials/icon', { name: 'whatsapp', size: 18 }) %> اطلب على واتساب
+        </a>
+      </aside>
+    </div>
+
+    <div id="orderDone" class="empty-state" hidden>
+      <span class="empty-state__icon empty-state__icon--ok"><%- include('partials/icon', { name: 'check', size: 32 }) %></span>
+      <h3>وصل طلبك</h3>
+      <p>رقم الطلب: <strong id="orderNumber" dir="ltr"></strong><br>هنكلمك على الرقم اللي كتبته لتأكيد التفاصيل.</p>
+      <div class="empty-state__actions">
+        <a class="btn btn--primary" href="/parts">تصفح قطع تانية</a>
+        <a class="btn btn--ghost" href="/">الرئيسية</a>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

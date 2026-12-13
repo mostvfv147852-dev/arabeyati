@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="page">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">الرئيسية</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %><span>عننا</span></nav>
+      <h1>عن <%= site.siteName %></h1>
+      <p><%= site.tagline %></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="about">
+      <div class="about__text">
+        <h2>بنبدأ من الثقة</h2>
+        <p><%= site.aboutText %></p>
+        <p>الفكرة بسيطة: العميل لازم يعرف كل حاجة قبل ما يدفع. عشان كده بنكتب حالة كل عربية بصراحة، وبنوضح كل تفاصيل القطعة اللي بنبيعها، ومفيش أسعار مخفية.</p>
+        <div class="about__stats">
+          <div><strong><%= stats.cars %></strong><span>عربية متاحة</span></div>
+          <div><strong><%= stats.parts %></strong><span>قطعة غيار</span></div>
+          <div><strong><%= stats.brands %></strong><span>ماركة</span></div>
+        </div>
+      </div>
+      <div class="about__media">
+        <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&h=1100&q=80" alt="ورشة Car Agency">
+      </div>
+    </div>
+
+    <div class="grid grid--features about__values">
+      <div class="feature"><span class="feature__icon"><%- include('partials/icon', { name: 'shield', size: 24 }) %></span><h3>شفافية</h3><p>بنقولك حالة العربية والقطعة زي ما هي، من غير مبالغة.</p></div>
+      <div class="feature"><span class="feature__icon"><%- include('partials/icon', { name: 'wrench', size: 24 }) %></span><h3>خبرة</h3><p>سوق العربيات وقطع الغيار في مصر محتاج واحد فاهم، وإحنا بنشتغل فيه من سنين.</p></div>
+      <div class="feature"><span class="feature__icon"><%- include('partials/icon', { name: 'whatsapp', size: 24 }) %></span><h3>متابعة</h3><p>بعد البيع إحنا موجودين، أي استفسار على واتساب وبنرد.</p></div>
+    </div>
+
+    <div class="cta cta--inner">
+      <div class="cta__inner">
+        <div>
+          <h2>تعالى شوف بنفسك</h2>
+          <p><%= site.address %> — <%= site.workingHours %></p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="/contact">احجز معاينة</a>
+          <a class="btn btn--ghost" href="<%= helpers.whatsappLink(site.whatsapp, 'السلام عليكم، عايز أزور المعرض') %>" target="_blank" rel="noopener">واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

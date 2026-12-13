@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="page">
+  <div class="container container--narrow">
+    <nav class="breadcrumb">
+      <a href="/">الرئيسية</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %>
+      <a href="/guides">نصائح</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %>
+      <span><%= article.title %></span>
+    </nav>
+
+    <article class="post">
+      <header class="post__head">
+        <span class="article-card__date"><%= helpers.formatDate(article.publishedAt) %> • <%= article.author %></span>
+        <h1><%= article.title %></h1>
+        <p class="post__excerpt"><%= article.excerpt %></p>
+      </header>
+      <img class="post__cover" src="<%= article.cover %>" alt="<%= article.title %>">
+      <div class="post__body">
+        <% article.body.forEach(function (para) { %><p><%= para %></p><% }); %>
+      </div>
+      <div class="post__cta">
+        <div>
+          <strong>محتاج قطعة غيار أو استشارة؟</strong>
+          <span>كلمنا على واتساب وهنساعدك تختار الصح لعربيتك.</span>
+        </div>
+        <a class="btn btn--primary" href="<%= helpers.whatsappLink(site.whatsapp, 'السلام عليكم، قريت مقال: ' + article.title) %>" target="_blank" rel="noopener">
+          <%- include('partials/icon', { name: 'whatsapp', size: 18 }) %> كلمنا
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <% if (others.length) { %>
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head"><div><span class="eyebrow">اقرأ كمان</span><h2>مقالات تانية</h2></div></div>
+        <div class="grid grid--articles">
+          <% others.forEach(function (a) { %>
+            <article class="article-card reveal">
+              <a class="article-card__media" href="/guides/<%= a.slug %>"><img src="<%= a.cover %>" alt="<%= a.title %>" loading="lazy"></a>
+              <div class="article-card__body">
+                <span class="article-card__date"><%= helpers.formatDate(a.publishedAt) %></span>
+                <h3><a href="/guides/<%= a.slug %>"><%= a.title %></a></h3>
+                <p><%= a.excerpt %></p>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,55 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar') %>
+  <main class="admin-main">
+    <header class="admin-top">
+      <div><h1>الطلبات</h1><p><%= orders.length %> طلب من الموقع.</p></div>
+    </header>
+
+    <% if (!orders.length) { %>
+      <section class="panel-card"><p class="muted">مفيش طلبات لحد دلوقتي. الطلبات بتيجي من صفحة السلة.</p></section>
+    <% } else { %>
+      <div class="order-list">
+        <% orders.forEach(function (o) { %>
+          <article class="order-card">
+            <header>
+              <div>
+                <strong dir="ltr"><%= o.number %></strong>
+                <span class="tag tag--<%= o.status %>"><%= ({ new: 'جديد', confirmed: 'مؤكد', delivered: 'اتسلّم', canceled: 'ملغي' })[o.status] || o.status %></span>
+              </div>
+              <small><%= helpers.formatDateTime(o.createdAt) %></small>
+            </header>
+            <div class="order-card__body">
+              <div class="order-card__customer">
+                <strong><%= o.customer.name %></strong>
+                <a href="tel:<%= o.customer.phone %>" dir="ltr"><%= o.customer.phone %></a>
+                <% if (o.note) { %><p><%= o.note %></p><% } %>
+              </div>
+              <ul class="order-card__items">
+                <% o.items.forEach(function (it) { %>
+                  <li><span><%= it.name %></span><small><%= it.qty %> × <%= helpers.money(it.price) %></small></li>
+                <% }); %>
+              </ul>
+              <div class="order-card__total"><span>الإجمالي</span><strong><%= helpers.money(o.total) %></strong></div>
+            </div>
+            <footer>
+              <form action="/admin/orders/<%= o.id %>/status" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <select name="status" onchange="this.form.submit()">
+                  <option value="new" <%= o.status === 'new' ? 'selected' : '' %>>جديد</option>
+                  <option value="confirmed" <%= o.status === 'confirmed' ? 'selected' : '' %>>مؤكد</option>
+                  <option value="delivered" <%= o.status === 'delivered' ? 'selected' : '' %>>اتسلّم</option>
+                  <option value="canceled" <%= o.status === 'canceled' ? 'selected' : '' %>>ملغي</option>
+                </select>
+              </form>
+              <a class="btn btn--primary btn--sm" href="https://wa.me/<%= String(o.customer.phone).replace(/\D/g, '') %>" target="_blank" rel="noopener"><%- include('../partials/icon', { name: 'whatsapp', size: 15 }) %> كلم العميل</a>
+            </footer>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </main>
+</div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

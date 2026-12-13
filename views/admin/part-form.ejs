@@ -1,0 +1,70 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar') %>
+  <main class="admin-main">
+    <header class="admin-top">
+      <div>
+        <a class="back-link" href="/admin/parts"><%- include('../partials/icon', { name: 'chevron-right', size: 15 }) %> كل القطع</a>
+        <h1><%= isNew ? 'إضافة قطعة' : 'تعديل قطعة' %></h1>
+      </div>
+    </header>
+
+    <% if (error) { %><div class="alert alert--error"><%- include('../partials/icon', { name: 'alert', size: 18 }) %><div><span><%= error %></span></div></div><% } %>
+
+    <form class="form form--panel" action="<%= isNew ? '/admin/parts' : '/admin/parts/' + part.id %>" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+      <fieldset>
+        <legend>بيانات القطعة</legend>
+        <div class="field"><label for="p-name">اسم القطعة</label><input type="text" id="p-name" name="name" required value="<%= part.name || '' %>" placeholder="طقم تيل فرامل أمامي"></div>
+        <div class="field field--row">
+          <div>
+            <label for="p-category">القسم</label>
+            <select id="p-category" name="category">
+              <% categories.forEach(function (c) { %><option value="<%= c.slug %>" <%= part.category === c.slug ? 'selected' : '' %>><%= c.name %></option><% }); %>
+            </select>
+          </div>
+          <div><label for="p-brand">الماركة</label><input type="text" id="p-brand" name="brand" value="<%= part.brand || '' %>" placeholder="Brembo"></div>
+          <div><label for="p-sku">كود القطعة</label><input type="text" id="p-sku" name="sku" value="<%= part.sku || '' %>" placeholder="ARB-1001" dir="ltr"></div>
+        </div>
+        <div class="field field--row">
+          <div><label for="p-price">السعر (ج.م)</label><input type="number" id="p-price" name="price" required value="<%= part.price || '' %>" min="0" step="5"></div>
+          <div><label for="p-oldPrice">السعر قبل الخصم</label><input type="number" id="p-oldPrice" name="oldPrice" value="<%= part.oldPrice || '' %>" min="0" step="5"></div>
+          <div><label for="p-stock">المخزون</label><input type="number" id="p-stock" name="stock" value="<%= part.stock === undefined ? 10 : part.stock %>" min="0"></div>
+          <div><label for="p-unit">الوحدة</label><input type="text" id="p-unit" name="unit" value="<%= part.unit || 'قطعة' %>" placeholder="قطعة / طقم / إطار"></div>
+        </div>
+        <div class="field field--row">
+          <div>
+            <label for="p-condition">الحالة</label>
+            <select id="p-condition" name="condition">
+              <option value="new" <%= part.condition !== 'used' ? 'selected' : '' %>>جديد</option>
+              <option value="used" <%= part.condition === 'used' ? 'selected' : '' %>>مستعمل</option>
+            </select>
+          </div>
+          <div class="field--grow"><label for="p-fits">يناسب (كل عربية في سطر أو مفصولة بفاصلة)</label><input type="text" id="p-fits" name="fits" value="<%= (part.fits || []).join(', ') %>" placeholder="تويوتا كورولا, هيونداي إلنترا"></div>
+        </div>
+        <div class="field"><label for="p-desc">الوصف</label><textarea id="p-desc" name="description" rows="4"><%= part.description || '' %></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>الصورة</legend>
+        <div class="field"><label for="p-image">رابط الصورة</label><input type="url" id="p-image" name="imageUrl" value="<%= part.image || '' %>" placeholder="https://..." dir="ltr"></div>
+        <div class="field"><label for="p-photo">أو ارفع صورة من جهازك</label><input type="file" id="p-photo" name="photos" accept="image/*"></div>
+        <% if (part.image) { %><div class="thumb-row"><img src="<%= part.image %>" alt=""></div><% } %>
+      </fieldset>
+
+      <fieldset>
+        <legend>الإعدادات</legend>
+        <label class="switch"><input type="checkbox" name="featured" <%= part.featured ? 'checked' : '' %>> <span>قطعة مميزة (تظهر في الصفحة الرئيسية)</span></label>
+      </fieldset>
+
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary btn--lg"><%= isNew ? 'إضافة القطعة' : 'حفظ التعديلات' %></button>
+        <a class="btn btn--ghost" href="/admin/parts">إلغاء</a>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

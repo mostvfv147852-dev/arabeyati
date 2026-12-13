@@ -1,0 +1,84 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar') %>
+  <main class="admin-main">
+    <header class="admin-top">
+      <div>
+        <h1>نظرة عامة</h1>
+        <p>أهلاً <%= admin.name %>، دي حالة الموقع النهاردة.</p>
+      </div>
+      <div class="admin-top__actions">
+        <a class="btn btn--primary btn--sm" href="/admin/cars/new"><%- include('../partials/icon', { name: 'plus', size: 16 }) %> عربية</a>
+        <a class="btn btn--ghost btn--sm" href="/admin/parts/new"><%- include('../partials/icon', { name: 'plus', size: 16 }) %> قطعة</a>
+      </div>
+    </header>
+
+    <% if (flash) { %><div class="alert alert--<%= flash.type %>"><%- include('../partials/icon', { name: flash.type === 'success' ? 'check' : 'alert', size: 18 }) %><div><span><%= flash.text %></span></div></div><% } %>
+
+    <section class="stat-grid">
+      <div class="stat-card"><span class="stat-card__icon"><%- include('../partials/icon', { name: 'car', size: 20 }) %></span><strong><%= stats.cars %></strong><span>عربية على الموقع</span><small><%= stats.sold %> مبيعة</small></div>
+      <div class="stat-card"><span class="stat-card__icon"><%- include('../partials/icon', { name: 'box', size: 20 }) %></span><strong><%= stats.parts %></strong><span>قطعة غيار</span><small><%= helpers.money(stats.stockValue) %> قيمة المخزون</small></div>
+      <div class="stat-card"><span class="stat-card__icon"><%- include('../partials/icon', { name: 'message', size: 20 }) %></span><strong><%= stats.unread %></strong><span>رسالة جديدة</span><small><a href="/admin/messages">شوف الرسائل</a></small></div>
+      <div class="stat-card"><span class="stat-card__icon"><%- include('../partials/icon', { name: 'cart', size: 20 }) %></span><strong><%= stats.newOrders %></strong><span>طلب جديد</span><small><a href="/admin/orders">شوف الطلبات</a></small></div>
+    </section>
+
+    <div class="admin-cols">
+      <section class="panel-card">
+        <div class="panel-card__head"><h2>آخر الرسائل</h2><a href="/admin/messages">الكل</a></div>
+        <% if (!recentMessages.length) { %>
+          <p class="muted">مفيش رسائل لحد دلوقتي.</p>
+        <% } else { %>
+          <ul class="msg-list">
+            <% recentMessages.forEach(function (m) { %>
+              <li>
+                <div class="msg-list__top">
+                  <strong><%= m.name %></strong>
+                  <span class="tag <%= m.read ? '' : 'tag--new' %>"><%= m.read ? 'مقروءة' : 'جديدة' %></span>
+                </div>
+                <p><%= helpers.trim(m.body, 90) %></p>
+                <small><%= m.topic %> • <%= helpers.formatDateTime(m.createdAt) %></small>
+              </li>
+            <% }); %>
+          </ul>
+        <% } %>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-card__head"><h2>آخر العربيات</h2><a href="/admin/cars">الكل</a></div>
+        <ul class="mini-list">
+          <% recentCars.forEach(function (c) { %>
+            <li>
+              <img src="<%= c.images && c.images[0] ? c.images[0] : '/img/car-placeholder.svg' %>" alt="">
+              <div><strong><%= c.title %></strong><small><%= helpers.money(c.price) %></small></div>
+              <a class="icon-btn" href="/admin/cars/<%= c.id %>/edit"><%- include('../partials/icon', { name: 'edit', size: 16 }) %></a>
+            </li>
+          <% }); %>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel-card">
+      <div class="panel-card__head"><h2>آخر الطلبات</h2><a href="/admin/orders">الكل</a></div>
+      <% if (!recentOrders.length) { %>
+        <p class="muted">مفيش طلبات لحد دلوقتي.</p>
+      <% } else { %>
+        <table class="table">
+          <thead><tr><th>الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <% recentOrders.forEach(function (o) { %>
+              <tr>
+                <td dir="ltr"><%= o.number %></td>
+                <td><%= o.customer.name %><br><small dir="ltr"><%= o.customer.phone %></small></td>
+                <td><%= helpers.money(o.total) %></td>
+                <td><span class="tag tag--<%= o.status %>"><%= ({ new: 'جديد', confirmed: 'مؤكد', delivered: 'اتسلّم', canceled: 'ملغي' })[o.status] || o.status %></span></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </main>
+</div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

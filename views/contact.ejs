@@ -1,0 +1,84 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="page">
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">الرئيسية</a><%- include('partials/icon', { name: 'chevron-left', size: 14 }) %><span>تواصل</span></nav>
+      <h1>تواصل معانا</h1>
+      <p>ابعتلنا رسالة وهنرد عليك في أسرع وقت، أو كلمنا على واتساب على طول.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-form-wrap">
+        <% if (sent) { %>
+          <div class="alert alert--success">
+            <%- include('partials/icon', { name: 'check', size: 20 }) %>
+            <div><strong>وصلت رسالتك.</strong><span>هنرد عليك في أقرب وقت. شكراً إنك كلمتنا.</span></div>
+          </div>
+        <% } %>
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert alert--error"><%- include('partials/icon', { name: 'alert', size: 20 }) %><div><strong>مش قادرين نبعت الرسالة.</strong><span><%= error %></span></div></div>
+        <% } %>
+
+        <form class="form" action="/contact" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div class="field field--row">
+            <div>
+              <label for="c-name">الاسم</label>
+              <input type="text" id="c-name" name="name" required value="<%= form.name || '' %>" placeholder="اسمك">
+            </div>
+            <div>
+              <label for="c-phone">رقم التليفون</label>
+              <input type="tel" id="c-phone" name="phone" required value="<%= form.phone || '' %>" placeholder="01xxxxxxxxx" dir="ltr">
+            </div>
+          </div>
+          <div class="field field--row">
+            <div>
+              <label for="c-email">الإيميل (اختياري)</label>
+              <input type="email" id="c-email" name="email" value="<%= form.email || '' %>" placeholder="you@example.com" dir="ltr">
+            </div>
+            <div>
+              <label for="c-topic">الموضوع</label>
+              <select id="c-topic" name="topic">
+                <% ['استفسار عن عربية', 'قطع غيار', 'بيع عربيتك', 'حجز معاينة', 'استفسار عام'].forEach(function (t) { %>
+                  <option value="<%= t %>" <%= (form.topic || topic) === t ? 'selected' : '' %>><%= t %></option>
+                <% }); %>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-msg">رسالتك</label>
+            <textarea id="c-msg" name="message" rows="6" required placeholder="اكتب تفاصيل اللي محتاجه..."><%= form.message || '' %></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg">ابعت الرسالة</button>
+        </form>
+      </div>
+
+      <aside class="contact-info">
+        <div class="info-card">
+          <span class="info-card__icon"><%- include('partials/icon', { name: 'whatsapp', size: 20 }) %></span>
+          <div><strong>واتساب</strong><a href="<%= helpers.whatsappLink(site.whatsapp, 'السلام عليكم') %>" target="_blank" rel="noopener" dir="ltr"><%= site.whatsapp %></a></div>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon"><%- include('partials/icon', { name: 'phone', size: 20 }) %></span>
+          <div><strong>تليفون</strong><a href="tel:<%= site.phone %>" dir="ltr"><%= site.phone %></a></div>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon"><%- include('partials/icon', { name: 'mail', size: 20 }) %></span>
+          <div><strong>إيميل</strong><a href="mailto:<%= site.email %>"><%= site.email %></a></div>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon"><%- include('partials/icon', { name: 'pin', size: 20 }) %></span>
+          <div><strong>العنوان</strong><span><%= site.address %></span></div>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon"><%- include('partials/icon', { name: 'clock', size: 20 }) %></span>
+          <div><strong>المواعيد</strong><span><%= site.workingHours %></span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

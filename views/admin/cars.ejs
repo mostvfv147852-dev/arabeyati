@@ -1,0 +1,59 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar') %>
+  <main class="admin-main">
+    <header class="admin-top">
+      <div><h1>العربيات</h1><p><%= cars.length %> عربية على الموقع.</p></div>
+      <a class="btn btn--primary btn--sm" href="/admin/cars/new"><%- include('../partials/icon', { name: 'plus', size: 16 }) %> إضافة عربية</a>
+    </header>
+
+    <% if (flash) { %><div class="alert alert--<%= flash.type %>"><%- include('../partials/icon', { name: flash.type === 'success' ? 'check' : 'alert', size: 18 }) %><div><span><%= flash.text %></span></div></div><% } %>
+
+    <form class="toolbar toolbar--admin" action="/admin/cars" method="get">
+      <div class="toolbar__search">
+        <%- include('../partials/icon', { name: 'search', size: 18 }) %>
+        <input type="search" name="q" value="<%= q %>" placeholder="ابحث بالعنوان أو الماركة أو المدينة">
+      </div>
+      <button class="btn btn--ghost btn--sm" type="submit">بحث</button>
+    </form>
+
+    <section class="panel-card panel-card--flush">
+      <table class="table table--admin">
+        <thead>
+          <tr><th>العربية</th><th>السعر</th><th>الحالة</th><th>المدينة</th><th>مميزة</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% cars.forEach(function (car) { %>
+            <tr>
+              <td>
+                <div class="cell-media">
+                  <img src="<%= car.images && car.images[0] ? car.images[0] : '/img/car-placeholder.svg' %>" alt="">
+                  <div><strong><%= car.title %></strong><small><%= car.year %> • <%= car.condition === 'new' ? 'زيرو' : Number(car.mileage).toLocaleString('en-US') + ' كم' %></small></div>
+                </div>
+              </td>
+              <td><%= helpers.money(car.price) %></td>
+              <td>
+                <% if (car.sold) { %><span class="tag tag--canceled">اتباعت</span>
+                <% } else { %><span class="tag tag--confirmed">متاحة</span><% } %>
+              </td>
+              <td><%= car.city %></td>
+              <td><%= car.featured ? '★' : '—' %></td>
+              <td class="cell-actions">
+                <a class="icon-btn" href="/cars/<%= car.id %>" target="_blank" rel="noopener" title="عرض"><%- include('../partials/icon', { name: 'eye', size: 16 }) %></a>
+                <a class="icon-btn" href="/admin/cars/<%= car.id %>/edit" title="تعديل"><%- include('../partials/icon', { name: 'edit', size: 16 }) %></a>
+                <form action="/admin/cars/<%= car.id %>/delete" method="post" data-confirm="متأكد إنك عايز تحذف العربية دي؟">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button class="icon-btn icon-btn--danger" type="submit" title="حذف"><%- include('../partials/icon', { name: 'trash', size: 16 }) %></button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+          <% if (!cars.length) { %><tr><td colspan="6" class="muted">مفيش عربيات مطابقة.</td></tr><% } %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>
